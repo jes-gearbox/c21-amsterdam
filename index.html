@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>C21-kaart Amsterdam — gewichtsborden &amp; 7,5t-zone</title>
+<title>C21-kaart Amsterdam, gewichtsborden &amp; 7,5t-zone</title>
 
 <!-- Leaflet (via cdnjs) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -239,11 +239,11 @@
       <div class="dropcard">
         <div class="dropzone" id="dropzone">
           <strong>Sleep hier het NDW-bestand</strong>
-          <small>.geojson, .json of .csv — of klik om te kiezen</small>
+          <small>.geojson, .json of .csv, of klik om te kiezen</small>
         </div>
         <a class="btn" id="dlBtn" href="https://data.ndw.nu/api/rest/static-road-data/traffic-signs/v4/current-state?countyCode=GM0363&amp;rvvCode=C21&amp;contentType=csv&amp;crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FOGC%2F1.3%2FCRS84" target="_blank" rel="noopener">⬇ Download C21 Amsterdam (CSV) van NDW</a>
         <input type="file" id="fileInput" accept=".json,.geojson,.csv,.txt" style="display:none" />
-        <p class="hint">Automatisch ophalen lukt niet vanuit de browser (NDW staat cross-origin verzoeken niet toe). Download het bestand via de knop hierboven en sleep het hierin — of pak het via <a href="https://wegkenmerken.ndw.nu/kaart?kaartlagen=BRT,TRAFFIC_SIGN" target="_blank" rel="noopener">wegkenmerken.ndw.nu</a> per gemeente en bordsoort.</p>
+        <p class="hint">Automatisch ophalen lukt niet vanuit de browser (NDW staat cross-origin verzoeken niet toe). Download het bestand via de knop hierboven en sleep het hierin, of pak het via <a href="https://wegkenmerken.ndw.nu/kaart?kaartlagen=BRT,TRAFFIC_SIGN" target="_blank" rel="noopener">wegkenmerken.ndw.nu</a> per gemeente en bordsoort.</p>
       </div>
     </div>
 
@@ -306,7 +306,7 @@
             <circle cx="20" cy="20" r="15" fill="#fff" stroke="#CB1F27" stroke-width="4"/>
             <text x="20" y="24" text-anchor="middle" font-family="Barlow Semi Condensed" font-weight="700" font-size="11" fill="#1C1E21">7,5</text>
           </svg>
-          <div><b>Geldt voor jou</b> — rode ring</div>
+          <div><b>Geldt voor jou</b>, rode ring</div>
         </div>
         <div class="leg">
           <svg width="34" height="34" viewBox="0 0 40 40">
@@ -315,7 +315,7 @@
             <rect x="26" y="1" width="15" height="11" rx="3" fill="#1C1E21"/>
             <text x="33.5" y="9.5" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="7.5" fill="#fff">ZB</text>
           </svg>
-          <div><b>Vrijgesteld</b> — grijze ring = 7,5t-zone</div>
+          <div><b>Vrijgesteld</b>, grijze ring = 7,5t-zone</div>
         </div>
         <div class="leg">
           <span class="zbadge">ZB</span>
@@ -329,7 +329,7 @@
     <details class="about">
       <summary>Over deze kaart</summary>
       <p>Bron: NDW open data verkeersborden (gemeente Amsterdam).</p>
-      <p>Een bord telt als <b>vrijgesteld</b> wanneer het gewicht 7,5t is én het een herkende zone is (begin/herhaling/einde). <b>Zone onbekend</b> en <b>losse borden</b> gelden wél voor jou. Controleer altijd de exacte voorwaarden van je eigen RVV-ontheffing — deze kaart is een hulpmiddel, geen juridisch oordeel.</p>
+      <p>Een bord telt als <b>vrijgesteld</b> wanneer het gewicht 7,5t is én het een herkende zone is (begin/herhaling/einde). <b>Zone onbekend</b> en <b>losse borden</b> gelden wél voor jou. Controleer altijd de exacte voorwaarden van je eigen RVV-ontheffing. Deze kaart is een hulpmiddel, geen juridisch oordeel.</p>
       <p>Kaart © Esri · NWB © Rijkswaterstaat/PDOK · Bordendata © NDW.</p>
     </details>
 
@@ -519,7 +519,7 @@ function ingest(rawRecords, sourceLabel){
   const nExempt  = SIGNS.filter(s=>s.exempt).length;
   document.getElementById("cApplies").textContent=nApplies;  // hangen niet van filters af: één keer zetten
   document.getElementById("cExempt").textContent=nExempt;
-  setStatus("ok",`${SIGNS.length} C21-borden geladen — ${sourceLabel}. ${nApplies} gelden voor jou, ${nExempt} vrijgesteld.`);
+  setStatus("ok",`${SIGNS.length} C21-borden geladen, ${sourceLabel}. ${nApplies} gelden voor jou, ${nExempt} vrijgesteld.`);
 }
 
 function setStatus(kind,msg){
