@@ -242,10 +242,9 @@
   <div class="panel__body">
 
     <div class="block">
-      <p class="label">Voertuigprofiel</p>
       <div class="veh">
-        <label class="full">Type
-          <select id="v_type"><option value="truck" selected>Vrachtwagen</option><option value="bus">Bus</option><option value="tractor">Trekker</option><option value="light_commercial_vehicle">Bestelwagen</option></select>
+        <label class="full">Voertuigprofiel
+          <select id="v_type"><option value="truck" selected>Vrachtwagen</option><option value="bus">Bus</option><option value="car">Personenauto</option><option value="light_commercial_vehicle">Bestelwagen</option></select>
         </label>
         <label>Hoogte (m)<input id="v_height" type="number" step="0.1" min="0" max="4" value="4.0"></label>
         <label>Gewicht (t)<input id="v_weight" type="number" step="0.5" min="0" max="60" value="22.5"></label>
@@ -737,6 +736,17 @@ function renderDest(dest){
 map.on("click",e=>checkPoint(e.latlng));
 document.getElementById("calcBtn").addEventListener("click",computeArea);
 document.getElementById("excl_emission").addEventListener("change",computeArea);
+/* bij typewissel: gemiddelde afmetingen invullen (klik Herbereken om door te rekenen) */
+const TYPE_PRESETS={
+  truck:{v_height:"4.0",v_weight:"22.5",v_width:"2.35",v_length:"8.25",v_axle:"10.5"},
+  bus:{v_height:"3.4",v_weight:"18",v_width:"2.55",v_length:"13",v_axle:"9.5"},
+  car:{v_height:"1.5",v_weight:"1.8",v_width:"1.85",v_length:"4.6",v_axle:"1.0"},
+  light_commercial_vehicle:{v_height:"2.6",v_weight:"3.0",v_width:"2.1",v_length:"5.4",v_axle:"1.6"}
+};
+document.getElementById("v_type").addEventListener("change",function(e){
+  const p=TYPE_PRESETS[e.target.value]; if(!p) return;
+  for(const id in p) document.getElementById(id).value=p[id];
+});
 document.getElementById("collapseBtn").addEventListener("click",()=>{document.getElementById("panel").classList.toggle("collapsed");setTimeout(()=>map.invalidateSize(),200);});
 
 loadSigns();

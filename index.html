@@ -229,11 +229,6 @@
 
   <div class="panel__body">
 
-    <!-- data status -->
-    <div class="block" id="statusBlock">
-      <div class="status" id="status"><span class="spin"></span><span id="statusTxt">Data ophalen bij NDW…</span></div>
-    </div>
-
     <!-- dropzone (hidden until needed) -->
     <div class="block" id="dropBlock" style="display:none">
       <div class="dropcard">
@@ -324,7 +319,7 @@
       </div>
     </div>
 
-    <p style="font-size:11.5px;line-height:1.5;color:var(--muted);margin:4px 0 14px;padding-top:11px;border-top:1px solid var(--line-2)">De situatie op straat is juridisch leidend. Deze kaart kan fouten bevatten en er kunnen geen rechten aan worden ontleend.</p>
+    <p style="font-size:11.5px;line-height:1.5;color:var(--muted);margin:4px 0 14px;padding-top:11px;border-top:1px solid var(--line-2)">De situatie op straat is juridisch leidend. Deze kaart kan fouten bevatten, er kunnen geen rechten aan worden ontleend.</p>
 
     <details class="about">
       <summary>Over deze kaart</summary>
@@ -332,6 +327,10 @@
       <p>Een bord telt als <b>vrijgesteld</b> wanneer het gewicht 7,5t is én het een herkende zone is (begin/herhaling/einde). <b>Zone onbekend</b> en <b>losse borden</b> gelden wél voor jou. Controleer altijd de exacte voorwaarden van je eigen RVV-ontheffing. Deze kaart is een hulpmiddel, geen juridisch oordeel.</p>
       <p>Kaart © Esri · NWB © Rijkswaterstaat/PDOK · Bordendata © NDW.</p>
     </details>
+
+    <div class="block" id="statusBlock" style="margin-top:14px">
+      <div class="status" id="status"><span class="spin"></span><span id="statusTxt">Data ophalen bij NDW…</span></div>
+    </div>
 
   </div>
 </div>
