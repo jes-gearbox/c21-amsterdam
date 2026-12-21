@@ -236,13 +236,13 @@
   <div class="panel__head">
     <p class="eyebrow">Bereikbaarheid · MVP</p>
     <h1>Waar kan mijn vrachtwagen komen?</h1>
-    <p class="sub">Waar kan dit voertuig wel/niet komen in Amsterdam, op basis van toegangsbeperkingen, met de 7,5t-zone er zichtbaar overheen.</p>
+    <p class="sub">Waar kan dit voertuig wel/niet komen in Amsterdam, op basis van toegangsbeperkingen, met de 7,5t-zone uitgelicht.</p>
     <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:7px 12px;border:1px solid var(--asphalt);border-radius:8px;background:#fff;color:var(--asphalt);text-decoration:none;font-size:12.5px;font-weight:600;font-family:Barlow,sans-serif">&larr; Overzicht gewichtsborden in Amsterdam</a>
   </div>
   <div class="panel__body">
 
     <div class="block">
-      <p class="label">Voertuigprofiel (dagelijks berekend)</p>
+      <p class="label">Voertuigprofiel</p>
       <div class="veh">
         <label class="full">Type
           <select id="v_type"><option value="truck" selected>Vrachtwagen</option><option value="bus">Bus</option><option value="tractor">Trekker</option><option value="light_commercial_vehicle">Bestelwagen</option></select>
@@ -253,17 +253,15 @@
         <label>Lengte (m)<input id="v_length" type="number" step="0.1" min="0" max="22" value="8.25"></label>
         <label>Aslast (t)<input id="v_axle" type="number" step="0.5" min="0" max="12" value="10.5"></label>
         <label>Aanhanger<select id="v_trailer"><option value="false" selected>Nee</option><option value="true">Ja</option></select></label>
-        <label class="full">Brandstof<select id="v_fuel"><option value="diesel" selected>Diesel</option><option value="petrol">Benzine</option><option value="electric">Elektrisch</option><option value="hydrogen">Waterstof</option><option value="liquefied_petroleum_gas">LPG</option><option value="compressed_natural_gas">CNG</option></select></label>
-        <label class="full">Emissieklasse<select id="v_emission"><option value="euro_6" selected>Euro 6</option><option value="euro_5">Euro 5</option><option value="euro_4">Euro 4</option><option value="euro_3">Euro 3</option><option value="euro_2">Euro 2</option><option value="euro_1">Euro 1</option><option value="zero">Emissievrij</option></select></label>
+        <label>Brandstof<select id="v_fuel"><option value="diesel" selected>Diesel</option><option value="petrol">Benzine</option><option value="electric">Elektrisch</option><option value="hydrogen">Waterstof</option><option value="liquefied_petroleum_gas">LPG</option><option value="compressed_natural_gas">CNG</option></select></label>
+        <label>Emissieklasse<select id="v_emission"><option value="euro_6" selected>Euro 6</option><option value="euro_5">Euro 5</option><option value="euro_4">Euro 4</option><option value="euro_3">Euro 3</option><option value="euro_2">Euro 2</option><option value="euro_1">Euro 1</option><option value="zero">Emissievrij</option></select></label>
       </div>
       <a class="btn ghost calc" id="calcBtn">Herbereken voor dit voertuig</a>
       <label style="display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;color:var(--asphalt-2);cursor:pointer"><input type="checkbox" id="excl_emission" style="accent-color:var(--asphalt)"> Milieuzone negeren (test)</label>
       <p style="font-size:11.5px;line-height:1.5;color:var(--muted);margin:12px 0 2px;padding-top:11px;border-top:1px solid var(--line-2)">De situatie op straat is juridisch leidend. Deze kaart kan fouten bevatten, er kunnen geen rechten aan worden ontleend.</p>
-      <p style="font-size:12.5px;line-height:1.5;color:var(--asphalt-2);margin:12px 0 0">Deze kaart bouwt voort op de supernuttige landelijke bereikbaarheidskaart van NDW (<a href="https://bereikbaarheid.ndw.nu/" target="_blank" rel="noopener" style="color:var(--asphalt);font-weight:600">bereikbaarheid.ndw.nu</a>) en voegt één ding toe: onderscheid tussen <b>zoneborden</b> en <b>losse borden</b> die niet aan een zone hangen. Handig als je een ontheffing voor een gewichtszone hebt; de 'losse' borden blijven dan wél voor je gelden. En precies dat maakt deze kaart zichtbaar.</p>
+      <p style="font-size:12.5px;line-height:1.5;color:var(--asphalt-2);margin:12px 0 0">Deze kaart bouwt voort op de supernuttige landelijke kaart: <a href="https://bereikbaarheid.ndw.nu/" target="_blank" rel="noopener" style="color:var(--asphalt);font-weight:600">bereikbaarheid.ndw.nu</a> en voegt 1 ding toe: onderscheid tussen <b>zoneborden</b> en <b>losse borden</b> die niet aan een zone hangen. Handig als je een ontheffing voor een gewichtszone hebt; de 'losse' borden blijven wél voor je gelden. En juist die borden maakt deze kaart inzichtelijk.</p>
       <p class="hint">De kaart toont een dagelijks voorberekende laag voor een standaard vrachtauto (diesel Euro 6). Pas hierboven waarden aan &amp; de bereikbaarheid wordt herberekend.</p>
     </div>
-
-    <div class="block"><div class="status" id="status"><span class="spin"></span><span>Bereikbaarheid laden…</span></div></div>
 
     <div class="block" id="legendBlock" style="display:none">
       <p class="label">Legenda</p>
@@ -286,6 +284,8 @@
       <p>De kaart toont ook de milieuzone en nul-emissiezone. Die gelden ongeacht je gewichtsontheffing, dus een zwaar voertuig moet daar nog steeds aan de emissie-eisen voldoen.</p>
       <p>Kaart © Esri · OSM · NWB © RWS/PDOK · borden & bereikbaarheid © NDW.</p>
     </details>
+
+    <div class="block"><div class="status" id="status"><span class="spin"></span><span>Bereikbaarheid laden…</span></div></div>
   </div>
 </div>
 
@@ -672,7 +672,7 @@ async function loadPrecomputed(){
     if(!res.ok) throw new Error("HTTP "+res.status);
     const data=await res.json();
     const c=renderArea(data);
-    setStatus("ok",c.inacc+" niet-bereikbare + "+c.acc+" bereikbare wegvak-richtingen, dagelijks bijgewerkt via NDW (22,5t / 4m / diesel Euro 6). Klik op de kaart voor een puntcheck.");
+    setStatus("ok",c.inacc+" niet-bereikbare + "+c.acc+" bereikbare wegvak-richtingen, dagelijks bijgewerkt via NDW (22,5t / 4m / diesel Euro 6).");
   }catch(e){
     showBlocks();
     setStatus("err","Nog geen voorberekende data. Draai de Action één keer: Actions-tab → ‘Update accessibility data’ → Run workflow. Daarna verschijnt de laag vanzelf. ("+e.message+")");
